@@ -1,0 +1,7 @@
+# Ask the owner about each: Android Auto, Google Meet, YouTube Music, OnePlus Zen Mode, Game Space, Shot on OnePlus.
+com.google.android.projection.gearhead
+com.google.android.apps.tachyon
+com.google.android.apps.youtube.music
+com.oneplus.brickmode
+com.oneplus.gamespace
+cn.oneplus.photos

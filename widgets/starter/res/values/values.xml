@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="ground">#161515</color><color name="ink">#FFFFFF</color><color name="soft">#BDBDBA</color><color name="accent">#FF9900</color><color name="track">#48484A</color>
+  <string name="about">The time, and the week so far</string>
+</resources>

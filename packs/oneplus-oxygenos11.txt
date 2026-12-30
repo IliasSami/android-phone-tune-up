@@ -1,0 +1,26 @@
+# OxygenOS 11: logging, factory tests, telemetry, leftovers. Two still run when disabled: opbugreportlite, devicestatisticsservice.
+net.oneplus.odm
+net.oneplus.odm.provider
+net.oneplus.push
+net.oneplus.commonlogtool
+com.oneplus.opbugreportlite
+com.oneplus.minidumpoptimization
+com.oem.oemlogkit
+com.oem.logkitsdservice
+com.oem.autotest
+com.oem.rftoolkit
+com.oem.nfc
+com.oneplus.factorymode
+com.oneplus.factorymode.specialtest
+com.oneplus.bttestmode
+com.fingerprints.fingerprintsensortest
+com.qualcomm.qti.smq
+com.qualcomm.qti.devicestatisticsservice
+com.qualcomm.embms
+com.qti.ltebc
+com.amazon.appmanager
+com.android.traceur
+com.android.egg
+com.android.providers.partnerbookmarks
+com.google.android.feedback
+com.rongcard.eid

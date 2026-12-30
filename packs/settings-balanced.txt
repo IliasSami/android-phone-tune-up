@@ -1,0 +1,7 @@
+# namespace key value
+global window_animation_scale 0.5
+global transition_animation_scale 0.5
+global animator_duration_scale 0.5
+global wifi_scan_always_enabled 0
+global ble_scan_always_enabled 0
+system screen_off_timeout 120000

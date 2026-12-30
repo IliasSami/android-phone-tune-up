@@ -1,0 +1,9 @@
+# Nothing OS: setup leftovers, logging, guides.
+com.aura.oobe.solutions
+com.vilykke.lockscreen
+com.nothing.logkit
+com.debug.loggerui
+com.google.android.feedback
+com.nothing.introduction16
+com.nothing.userguide
+com.google.android.printservice.recommendation

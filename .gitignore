@@ -1,0 +1,13 @@
+*.apk
+signing/
+uad*.json
+__pycache__/
+.DS_Store
+**/removed-files/
+state.json
+remove-list.tsv
+restore.sh
+changelog.md
+settings-*.txt
+!packs/settings-balanced.txt
+widgets/starter/toolchain/
