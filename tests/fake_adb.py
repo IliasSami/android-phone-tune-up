@@ -28,7 +28,7 @@ elif c == "dumpsys telephony.registry":
 elif c == "dumpsys media.camera": out(f"Number of camera devices: {0 if 'com.oem.breakscamera' in s['off'] else 4}")
 elif c == "dumpsys wifi": out("Wi-Fi is enabled")
 elif c == "dumpsys user": out("State: RUNNING_UNLOCKED")
-elif c == "dumpsys role": out("holders=com.example.sms")
+elif c == "dumpsys role": out("name=android.app.role.SMS\nholders=com.example.sms\nname=android.app.role.SYSTEM_AUTOMOTIVE_PROJECTION\nholders=com.example.car")
 elif c.startswith("service check"): out(f"Service {w[2]}: found")
 elif c.startswith("pidof com.android"): out("100")
 elif c.startswith("cmd package resolve-activity"): out("priority=0\ncom.example.homeapp/.Main")

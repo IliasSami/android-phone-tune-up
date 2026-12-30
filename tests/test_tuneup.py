@@ -12,7 +12,7 @@ class Tuneup(unittest.TestCase):
         os.chmod(bin_ + "/adb", 0o755)
         self.env = dict(os.environ, FAKE=self.f, ADB=bin_ + "/adb", TUNEUP_WAIT="0", PATH=bin_ + ":" + os.environ["PATH"])
         self.phone(system=["android", "com.android.systemui", "com.oem.logger", "com.oem.tester", "com.oem.breakscamera", "com.oem.stubborn",
-                           "com.example.homeapp", "com.example.keys", "com.example.sms", "com.mediatek.ims", "com.oem.camera"],
+                           "com.example.homeapp", "com.example.keys", "com.example.sms", "com.example.car", "com.mediatek.ims", "com.oem.camera"],
                    user=["com.bank.app"], off=[], stubborn=["com.oem.stubborn"], call=0,
                    set={"global": {"window_animation_scale": "1.0"}, "secure": {"default_input_method": "com.example.keys/.K"}, "system": {"screen_off_timeout": "1800000"}})
         self.run_("audit", "--out", self.d)
@@ -69,6 +69,9 @@ class Tuneup(unittest.TestCase):
         uad = self.file("uad.json", json.dumps({"com.oem.logger": {"removal": "Unsafe"}, "com.oem.tester": {"removal": "Recommended"}}))
         out = self.run_("rate", self.d, "--uad", uad); self.assertIn("CANDIDATE (1)", out)
         self.run_("apply", self.d, "--yes", "--packages", self.file("p", "com.oem.logger\ncom.oem.tester\n")); self.assertEqual(self.phone()["off"], ["com.oem.tester"])
+
+    def test_car_role_does_not_block_android_auto(self):
+        self.run_("apply", self.d, "--yes", "--packages", self.file("p", "com.example.car\ncom.example.sms\n")); self.assertEqual(self.phone()["off"], ["com.example.car"])
 
     def test_packs_pass_the_rules(self):
         sys.path.insert(0, os.path.dirname(TOOL)); import tuneup as t

@@ -196,8 +196,11 @@ def in_use(serial):
     keep = {v.strip().split("/")[0] for v in ids}
     for key in ("dialer_default_application", "sms_default_application", "assistant"):
         keep.add(sh(serial, f"settings get secure {key}").strip().split("/")[0])
-    for v in re.findall(r"holders=([\w.]+)", sh(serial, "dumpsys role")):
-        keep.add(v)
+    role = ""
+    for l in sh(serial, "dumpsys role").splitlines():
+        role = (re.findall(r"name=([\w.]+)", l) or [role])[0]
+        if not role.endswith("AUTOMOTIVE_PROJECTION"):      # Android Auto's own role: nothing else needs it
+            for v in re.findall(r"holders=([\w.,]+)", l): keep.update(v.split(","))
     return keep - {"", "null"}
 
 
